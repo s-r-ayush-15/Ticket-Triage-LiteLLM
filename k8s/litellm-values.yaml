@@ -54,3 +54,16 @@ proxy_config:
 
   general_settings:
     master_key: os.environ/LITELLM_MASTER_KEY
+
+  router_settings:
+    redis_host: "redis.triage-platform.svc.cluster.local"
+    redis_port: 6379
+
+migrationJob:
+  resources:
+    requests:
+      cpu: 250m
+      memory: 512Mi
+    limits:
+      cpu: 1000m
+      memory: 1Gi
