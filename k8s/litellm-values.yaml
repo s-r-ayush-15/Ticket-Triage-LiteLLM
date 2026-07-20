@@ -1,0 +1,56 @@
+replicaCount: 1
+
+image:
+  repository: ghcr.io/berriai/litellm-database
+  tag: "v1.90.2"
+
+masterkeySecretName: litellm-masterkey
+masterkeySecretKey: masterkey
+
+environmentSecrets:
+  - litellm-env-secret
+
+db:
+  useExisting: true
+  deployStandalone: false
+  endpoint: "postgres.triage-platform.svc.cluster.local:5432"
+  database: litellm
+  secret:
+    name: litellm-db-secret
+    usernameKey: POSTGRES_USER
+    passwordKey: POSTGRES_PASSWORD
+
+redis:
+  enabled: false
+
+proxyConfigMap:
+  create: true
+proxy_config:
+  model_list:
+    - model_name: ticket-classifier
+      litellm_params:
+        model: groq/llama-3.1-8b-instant
+        api_key: os.environ/GROQ_API_KEY
+
+    - model_name: ticket-summarizer
+      litellm_params:
+        model: groq/llama-3.1-8b-instant
+        api_key: os.environ/GROQ_API_KEY
+
+    - model_name: reply-drafter
+      litellm_params:
+        model: gemini/gemini-1.5-flash
+        api_key: os.environ/GEMINI_API_KEY
+
+    - model_name: reply-drafter-fallback
+      litellm_params:
+        model: groq/llama-3.3-70b-versatile
+        api_key: os.environ/GROQ_API_KEY
+
+  litellm_settings:
+    num_retries: 2
+    request_timeout: 20
+    fallbacks: [{"reply-drafter": ["reply-drafter-fallback"]}]
+
+  general_settings:
+    master_key: os.environ/LITELLM_MASTER_KEY
