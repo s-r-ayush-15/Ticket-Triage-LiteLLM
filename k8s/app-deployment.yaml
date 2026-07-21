@@ -23,7 +23,10 @@ spec:
             - name: LITELLM_BASE_URL
               value: "http://litellm-gateway.triage-platform.svc.cluster.local:4000"
             - name: LITELLM_MASTER_KEY
-              value: "sk-test-1234"
+              valueFrom:
+                secretKeyRef:
+                  name: ticket-triage-key
+                  key: LITELLM_VIRTUAL_KEY
 ---
 apiVersion: v1
 kind: Service
