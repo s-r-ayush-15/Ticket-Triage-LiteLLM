@@ -9,6 +9,18 @@ stringData:
   POSTGRES_PASSWORD: litellm-poc-password
   POSTGRES_DB: litellm
 ---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-data
+  namespace: triage-platform
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 1Gi
+---
 apiVersion: apps/v1
 kind: Deployment
 metadata:

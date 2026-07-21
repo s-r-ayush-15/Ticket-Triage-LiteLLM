@@ -60,6 +60,7 @@ proxy_config:
     redis_port: 6379
 
 migrationJob:
+  ttlSecondsAfterFinished: 1800  
   resources:
     requests:
       cpu: 250m
