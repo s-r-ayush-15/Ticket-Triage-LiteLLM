@@ -51,6 +51,12 @@ proxy_config:
     num_retries: 2
     request_timeout: 20
     fallbacks: [{"reply-drafter": ["reply-drafter-fallback"]}]
+    cache: true
+    cache_params:
+      type: redis
+      host: redis.triage-platform.svc.cluster.local
+      port: 6379
+      ttl: 3600
 
   general_settings:
     master_key: os.environ/LITELLM_MASTER_KEY
