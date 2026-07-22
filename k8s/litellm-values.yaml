@@ -59,7 +59,7 @@ proxy_config:
       ttl: 3600
 
   general_settings:
-    master_key: os.environ/LITELLM_MASTER_KEY
+    master_key: os.environ/PROXY_MASTER_KEY
 
   router_settings:
     redis_host: "redis.triage-platform.svc.cluster.local"
